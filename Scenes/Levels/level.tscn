@@ -1,0 +1,41 @@
+[gd_scene load_steps=4 format=3 uid="uid://gw8of55lgy8j"]
+
+[ext_resource type="Texture2D" uid="uid://demny2o4j3arp" path="res://assets/sprites/bg.png" id="1_7x7pb"]
+[ext_resource type="Texture2D" uid="uid://b8o7bmv1hkpwx" path="res://assets/sprites/ground.png" id="2_yjxcc"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lkqqh"]
+size = Vector2(2394, 163)
+
+[node name="Level" type="Node2D"]
+
+[node name="Background" type="Sprite2D" parent="."]
+position = Vector2(1023, 528)
+texture = ExtResource("1_7x7pb")
+metadata/_edit_lock_ = true
+
+[node name="Background2" type="Sprite2D" parent="."]
+position = Vector2(3423, 528)
+texture = ExtResource("1_7x7pb")
+metadata/_edit_lock_ = true
+
+[node name="Ground" type="StaticBody2D" parent="."]
+position = Vector2(1023, 1026)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Ground"]
+texture = ExtResource("2_yjxcc")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground"]
+position = Vector2(0, -2.5)
+shape = SubResource("RectangleShape2D_lkqqh")
+
+[node name="Ground2" type="StaticBody2D" parent="."]
+position = Vector2(3423, 1026)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Ground2"]
+texture = ExtResource("2_yjxcc")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground2"]
+position = Vector2(0, -2.5)
+shape = SubResource("RectangleShape2D_lkqqh")
